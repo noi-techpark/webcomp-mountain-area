@@ -6,9 +6,10 @@ import { html } from "lit-element";
 import { unsafeHTML } from "lit-html/directives/unsafe-html.js";
 import { SIDE_MODAL_ROW_TYPES } from "../shared_components/sideModalRow/sideModalRow";
 import { t } from "../translations";
+import { getGpsPoint } from "../utils";
 
 export function render_details_activity() {
-  const { Detail, Latitude, Longitude } = this.currentActivity;
+  const { Detail, GpsInfo } = this.currentActivity;
   const { ContactInfos, Ratings } = this.currentActivity;
   const { SmgTags, DistanceLength, DistanceDuration } = this.currentActivity;
   const { IsOpen } = this.currentActivity;
@@ -24,6 +25,8 @@ export function render_details_activity() {
   const { Email, Faxnumber } = ContactInfos[this.language];
   const { Phonenumber, Url, ZipCode } = ContactInfos[this.language];
 
+  const position = getGpsPoint(GpsInfo);
+
   return html`
     <div class="details">
       <div class="header">
@@ -31,10 +34,10 @@ export function render_details_activity() {
           .type="title"
           .tTitle="${Title}"
           .tLinkedTagText="${SmgTags[0]}"
-          .tOptionalLink="${!this.disablePOIDirections
+          .tOptionalLink="${!this.disablePOIDirections && position
             ? {
                 text: t["directions"][this.language],
-                url: `http://www.google.com/maps/place/${Latitude},${Longitude}`,
+                url: `http://www.google.com/maps/place/${position.Latitude},${position.Longitude}`,
               }
             : {
                 text: "",

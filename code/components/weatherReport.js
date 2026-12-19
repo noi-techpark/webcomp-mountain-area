@@ -8,10 +8,10 @@ import { SIDE_MODAL_ROW_TYPES } from "../shared_components/sideModalRow/sideModa
 import { t } from "../translations";
 
 export function render_weatherReport() {
-  const { Conditions, evolutiontitle } = this.weather;
-  const { evolution, date, Forecast } = this.weather;
+  const { Conditions, EvolutionTitle } = this.weather;
+  const { Evolution, Forecast } = this.weather;
   const { Mountain } = this.weather;
-  const { Title, Temperatures, Weatherdesc } = Conditions[0];
+  const { Title, Temperatures, WeatherDesc } = Conditions[0];
 
   return html`
     <div class="details">
@@ -40,14 +40,14 @@ export function render_weatherReport() {
       <div>
         <div class="weatherDetails__section">
           <p class="caption">
-            ${dayjs(Conditions[0].date).format("DD/MM/YYYY")}
+            ${dayjs(Conditions[0].Date).format("DD/MM/YYYY")}
           </p>
           <div class="weatherDetails__section__img_container">
-            <img src="${Conditions[0].WeatherImgurl}" alt="" />
+            <img src="${Conditions[0].WeatherImgUrl}" alt="" />
           </div>
           <p class="weatherDetails__section__title">${Title}</p>
           <p class="weatherDetails__section__text">
-            ${Weatherdesc} ${Temperatures}
+            ${WeatherDesc} ${Temperatures}
           </p>
         </div>
       </div>
@@ -58,8 +58,8 @@ export function render_weatherReport() {
       <div>
         <div class="weatherDetails__section">
           <p class="caption">${t["evolution"][this.language].toUpperCase()}</p>
-          <p class="weatherDetails__section__title">${evolutiontitle}</p>
-          <p class="weatherDetails__section__text">${evolution}</p>
+          <p class="weatherDetails__section__title">${EvolutionTitle}</p>
+          <p class="weatherDetails__section__text">${Evolution}</p>
         </div>
       </div>
       <!-- Forecast -->
@@ -71,10 +71,10 @@ export function render_weatherReport() {
               <div>
                 <div class="weatherDetails__section_forecast">
                   <p class="caption">
-                    ${dayjs(Forecast[index].date).format("DD/MM/YYYY")}
+                    ${dayjs(Forecast[index].Date).format("DD/MM/YYYY")}
                   </p>
                   <div class="weatherDetails__section_forecast__img_container">
-                    <img src="${Forecast[index].WeatherImgurl}" alt="" />
+                    <img src="${Forecast[index].WeatherImgUrl}" alt="" />
                   </div>
                   <wc-sidemodal-row
                     .type="${SIDE_MODAL_ROW_TYPES.horizontal}"
@@ -91,7 +91,7 @@ export function render_weatherReport() {
                   <wc-sidemodal-row
                     .type="${SIDE_MODAL_ROW_TYPES.horizontal}"
                     .title="${t["weather"][this.language]}"
-                    .text="${Forecast[index].Weatherdesc}°"
+                    .text="${Forecast[index].WeatherDesc}°"
                   ></wc-sidemodal-row>
                 </div>
               </div>`
@@ -106,14 +106,14 @@ export function render_weatherReport() {
         <div class="weatherDetails__section">
           <p class="caption">
             ${t["mountain"][this.language].toUpperCase()}:
-            ${dayjs(Mountain[0].date).format("DD/MM/YYYY")}
+            ${dayjs(Mountain[0].Date).format("DD/MM/YYYY")}
           </p>
           <div class="weatherDetails__section__img_container">
-            <img src="${Mountain[0].Northimgurl}" alt="" />
+            <img src="${Mountain[0].NorthImgUrl}" alt="" />
           </div>
           <p class="weatherDetails__section__title">${Mountain[0].Title}</p>
           <p class="weatherDetails__section__text">
-            ${Mountain[0].Weatherdesc} ${Mountain[0].Conditions}
+            ${Mountain[0].WeatherDesc} ${Mountain[0].Conditions}
           </p>
 
           <wc-sidemodal-row

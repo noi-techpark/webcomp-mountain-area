@@ -18,7 +18,11 @@ import pinSki from "../assets/pin-ski.svg";
 import pinSnow from "../assets/pin-snow.svg";
 import pinRed from "../assets/pin.svg";
 import user__marker from "../assets/user.svg";
-import { getLatLongFromStationDetail, get_system_language } from "../utils";
+import {
+  getGpsPoint,
+  getLatLongFromStationDetail,
+  get_system_language,
+} from "../utils";
 
 let STORE_zoomLevel = 10;
 let STORE_position = [];
@@ -99,7 +103,10 @@ function drawTrack(track, arrivalPoint) {
       }).addTo(this.map);
     }
 
-    this.map.fitBounds(this.trackPolyline.getBounds());
+    // Without points the bounds are invalid and Leaflet throws
+    if (track.length) {
+      this.map.fitBounds(this.trackPolyline.getBounds());
+    }
   }
 }
 
@@ -128,9 +135,13 @@ export async function drawMountainAreaOnMap() {
       return true;
     })
     .map((skiArea) => {
+      const position = getGpsPoint(skiArea.GpsInfo);
+      if (!position) {
+        return;
+      }
       const marker_position = getLatLongFromStationDetail({
-        x: skiArea.Longitude,
-        y: skiArea.Latitude,
+        x: position.Longitude,
+        y: position.Latitude,
       });
       const mountainArea_icon = Leaflet.icon({
         iconUrl: pinSki,
@@ -237,7 +248,10 @@ export async function drawMountainAreaOnMap() {
                 // if (this.marker_arrivalPoint) {
                 //   this.marker_arrivalPoint.remove(this.map);
                 // }
-                drawTrack.bind(this)(latlngs, details.GpsPoints.arrivalpoint);
+                drawTrack.bind(this)(
+                  latlngs,
+                  getGpsPoint(details.GpsInfo, "arrivalpoint")
+                );
               } else {
                 // Else show the normal POI
                 if (STORE_zoomLevel < 16) {

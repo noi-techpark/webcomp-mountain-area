@@ -7,9 +7,10 @@ import { html } from "lit-element";
 import { unsafeHTML } from "lit-html/directives/unsafe-html.js";
 import { SIDE_MODAL_ROW_TYPES } from "../shared_components/sideModalRow/sideModalRow";
 import { t } from "../translations";
+import { getGpsPoint } from "../utils";
 
 export function render_details_skiArea() {
-  const { Detail, Latitude, Longitude } = this.currentSkiArea;
+  const { Detail, GpsInfo } = this.currentSkiArea;
   const { OperationSchedule, ContactInfos, TotalSlopeKm } = this.currentSkiArea;
   const { SlopeKmBlack, SlopeKmBlue, SlopeKmRed } = this.currentSkiArea;
 
@@ -31,6 +32,8 @@ ${dayjs(element.Start).format("DD/MM/YYYY")} - ${dayjs(element.Stop).format(
   const { Email, Faxnumber } = ContactInfos[this.language];
   const { Phonenumber, Url, ZipCode } = ContactInfos[this.language];
 
+  const position = getGpsPoint(GpsInfo);
+
   return html`
     <div class="details">
       <div class="header">
@@ -38,10 +41,10 @@ ${dayjs(element.Start).format("DD/MM/YYYY")} - ${dayjs(element.Stop).format(
           .type="title"
           .tTitle="${Title}"
           tLinkedTagText="Ski area"
-          .tOptionalLink="${!this.disablePOIDirections
+          .tOptionalLink="${!this.disablePOIDirections && position
             ? {
                 text: t["directions"][this.language],
-                url: `http://www.google.com/maps/place/${Latitude},${Longitude}`,
+                url: `http://www.google.com/maps/place/${position.Latitude},${position.Longitude}`,
               }
             : {
                 text: "",
