@@ -43,7 +43,7 @@ export const requestTourismSkiArea = async (filters, currentLocation) => {
   }
   try {
     const request = await fetch(
-      `${BASE_PATH_TOURISM_SKIAREA}?elements=0&fields=Id,Latitude,Longitude,Detail${radius}&` + ORIGIN
+      `${BASE_PATH_TOURISM_SKIAREA}?elements=0&fields=Id,GpsInfo,Detail${radius}&` + ORIGIN
     );
     if (request.status !== 200) {
       throw new Error(request.statusText);

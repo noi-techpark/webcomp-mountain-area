@@ -56,6 +56,13 @@ export function getLatLongFromStationDetail(o) {
   return { lat: o.y, lng: o.x };
 }
 
+/**
+ * Returns the first entry of the given type, e.g. "position" or "arrivalpoint"
+ */
+export function getGpsPoint(gpsInfo, type = "position") {
+  return (gpsInfo || []).find((o) => o.Gpstype === type);
+}
+
 export function countFilters(filters) {
   let filtersNumber = 0;
   if (filters.radius !== "0") {
