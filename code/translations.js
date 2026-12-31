@@ -329,8 +329,8 @@ export const t = {
   },
 
   zerolimit: {
-    it: "Zero degree limit",
-    en: "Limite di zero gradi",
+    it: "Limite di zero gradi",
+    en: "Zero degree limit",
     de: "Nullgradgrenze",
   },
   sunrise: {
