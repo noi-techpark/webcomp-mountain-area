@@ -15,6 +15,7 @@ const renderChevron = (show) =>
 
 export function render_filters() {
   let filtersNumber = countFilters(this.poiFilters);
+  const noRadiusLimit = t["noRadiusLimit"][this.language];
 
   return html` <div class="filters">
     <div class="header">
@@ -148,10 +149,13 @@ export function render_filters() {
           <wc-dropdown
             .value="${{
               value: this.poiFilters.radius,
-              label: `${this.poiFilters.radius} km`,
+              label:
+                this.poiFilters.radius === "0"
+                  ? noRadiusLimit
+                  : `${this.poiFilters.radius} km`,
             }}"
             .options="${[
-              { value: "0", label: "0 km" },
+              { value: "0", label: noRadiusLimit },
               { value: "5", label: "5 km" },
               { value: "10", label: "10 km" },
               { value: "15", label: "15 km" },

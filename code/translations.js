@@ -154,6 +154,11 @@ export const t = {
     en: "Search radius",
     de: "Suchradius",
   },
+  noRadiusLimit: {
+    it: "Nessun limite",
+    en: "No limit",
+    de: "Unbegrenzt",
+  },
   facilityCodesCreditCard: {
     it: "Facility Codes CreditCard",
     en: "Facility Codes CreditCard",
